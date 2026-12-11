@@ -1,4 +1,4 @@
-# Build and release files
+# Build files
 build/
 dist/
 release/
@@ -6,56 +6,51 @@ release-input/
 target/
 out/
 
-# Native Windows / .NET
+# Native Windows files
 native/publish/
 native/*/bin/
 native/*/obj/
 *.pdb
 
+# Testing evidence
+docs/evidence/
+coverage/
+
 # Java
 *.class
 .gradle/
-hs_err_pid*
-replay_pid*
 
 # Node.js
 node_modules/
-.next/
-coverage/
 
-# Testing evidence
-docs/evidence/
-
-# Environment variables and secrets
+# Security
 .env
 .env.*
 !.env.example
-*.pem
 *.key
+*.pem
 *.jks
 *.keystore
 
-# Local databases
+# Local database
 *.db
 *.sqlite
 *.sqlite3
 
-# IDE configuration
+# IDE
 .idea/
 .vscode/
 *.iml
 
-# Logs and temporary files
+# Temporary files
 *.log
 *.tmp
 *.bak
-logs/
 
-# Windows and macOS
+# Windows
 Thumbs.db
 Desktop.ini
-.DS_Store
 
 # Generated installers
-*.msi
 *.exe
+*.msi
