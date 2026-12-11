@@ -1,0 +1,3 @@
+# Algorithms
+
+LinkedHashMap ID lookup expected O(1); immutable item records; copy-on-mutation and snapshot write O(n). Search O(n * text length) and sort O(n log n), appropriate only for small data. Calendar reminders scan sorted event list each second; heap scheduler deferred until event volume justifies. Focus compares absolute deadline (O(1)); durable transaction clears deadline and inserts session to avoid duplicate recording. Renderer uses one cached bitmap (~4 MiB nominal pixels) and 160 bounded particles; per-frame cost O(p + pixels), no DB reads inside renderer. No unbounded worker threads. Future FTS5, weighted LRU, priority queue, and graph traversal require actual domain features and measurements.

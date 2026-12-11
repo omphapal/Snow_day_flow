@@ -1,0 +1,3 @@
+# Art direction
+
+Ink blue, restrained teal, blush and warm lamp tones. Scene artwork is original programmatic Java2D art (World.java). Cached layers represent city depth, reflections, mountains and branches; bounded dynamic particles use seeded motion. Artwork is illustrative/vector-like, not hand-painted anime. Minimal overlay: time, date, real task progress, active focus, and dock. Paper and dark workspace shells, native control styling. Quality presets use 8/15/30 FPS nominal scheduler caps, not measured FPS; Still disables animation. No downloaded art/fonts. Font is system SansSerif. `assets/` contains actual static generated images; `docs/RUNNING-PREVIEW.png` is actual Linux GUI screenshot, not a mockup.

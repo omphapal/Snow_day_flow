@@ -1,0 +1,10 @@
+package dayflow;
+/** Pure Java radix-2 FFT. Input is one bounded PCM16 mono block; no persistent recording. */
+public final class AudioDSP {
+ public record Levels(double rms,double bass,double mid,double treble){public static final Levels ZERO=new Levels(0,0,0,0);public Levels smooth(Levels next){return new Levels(mix(rms,next.rms),mix(bass,next.bass),mix(mid,next.mid),mix(treble,next.treble));}private static double mix(double a,double b){return a+(b-a)*(b>a?.6:.18);}}
+ static double unit(double x){return Math.max(0,Math.min(1,x));}
+ public record Frame(Levels levels,float[] bands){}
+ public static Levels analyze(short[] samples,int rate){return frame(samples,rate).levels();}
+ /** Band levels plus 32 logarithmic bins (40 Hz to 14 kHz) for visualizers. */
+ public static Frame frame(short[] samples,int rate){int n=samples.length;if(n<64||n>4096||(n&(n-1))!=0||rate<8000||rate>384000)throw new IllegalArgumentException("Invalid PCM block");double[] re=new double[n],im=new double[n];double sum=0;for(int i=0;i<n;i++){double v=samples[i]/32768.0;sum+=v*v;re[i]=v*(.5-.5*Math.cos(2*Math.PI*i/(n-1)));}for(int i=1,j=0;i<n;i++){int bit=n>>1;for(; (j&bit)!=0;bit>>=1)j^=bit;j^=bit;if(i<j){double temp=re[i];re[i]=re[j];re[j]=temp;}}for(int len=2;len<=n;len<<=1){double ang=-2*Math.PI/len;for(int i=0;i<n;i+=len)for(int j=0;j<len/2;j++){int a=i+j,b=a+len/2;double c=Math.cos(ang*j),s=Math.sin(ang*j),r=re[b]*c-im[b]*s,k=re[b]*s+im[b]*c;re[b]=re[a]-r;im[b]=im[a]-k;re[a]+=r;im[a]+=k;}}double bass=0,mid=0,treble=0;for(int i=1;i<n/2;i++){double hz=i*(double)rate/n,p=(re[i]*re[i]+im[i]*im[i])/(n*(double)n);if(hz<250)bass+=p;else if(hz<3000)mid+=p;else if(hz<16000)treble+=p;}float[] bands=new float[32];for(int b=0;b<32;b++){int lo=Math.max(1,(int)(40*Math.pow(350,b/32.0)*n/rate)),hi=Math.max(lo+1,(int)(40*Math.pow(350,(b+1)/32.0)*n/rate));double p=0;for(int i=lo;i<hi&&i<n/2;i++)p=Math.max(p,(re[i]*re[i]+im[i]*im[i])/(n*(double)n));bands[b]=(float)unit(Math.sqrt(p)*(6+b*.5));}return new Frame(new Levels(unit(Math.sqrt(sum/n)*3),unit(Math.sqrt(bass)*5),unit(Math.sqrt(mid)*5),unit(Math.sqrt(treble)*5)),bands);}
+}

@@ -1,0 +1,2 @@
+# DAYFLOW coding instructions
+Read AGENTS.md, docs/WINTER-SPECIFICATION.md, docs/WINTER-STATUS.md and original specification before modifying code. Keep offline mode buildable and preserve profile compatibility. Never fabricate media/weather state. Native changes must be compiled and exercised on Windows with explicit consent; synthetic DSP tests are not evidence of live capture. Update the status matrix and actual tests after each change.

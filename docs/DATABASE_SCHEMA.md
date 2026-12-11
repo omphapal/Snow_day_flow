@@ -1,0 +1,3 @@
+# Persistence
+
+SQLite V1: item(id PK, kind, title, body, due, done); index on kind/due. setting(key PK, value); PRAGMA user_version=1. Snapshot transactions replace rows atomically within one database connection. This is a small personal-data architecture, not efficient for huge datasets. Offline backend uses equivalent versioned Java Properties snapshot, fsync and atomic move if supported. Both use separate profiles and portable logical snapshot backups. Dates use ISO local date or local date/time for Event, focus uses epoch seconds. Not encrypted. No FTS, attachments or schema upgrades beyond v1.

@@ -1,0 +1,28 @@
+name: Windows verification
+on: [workflow_dispatch, push]
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - shell: cmd
+        run: build-offline.cmd test
+      - shell: cmd
+        run: mvnw.cmd -B -Pfx package
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - shell: cmd
+        run: setup-media.cmd
+      - shell: cmd
+        run: package-windows.cmd
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DAYFLOW-windows-x64
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS.txt
